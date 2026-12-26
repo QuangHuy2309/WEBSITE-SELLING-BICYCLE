@@ -15,12 +15,13 @@
 			http://www.springframework.org/schema/mvc/spring-mvc.xsd">
 
 	<!-- Spring Mail Sender -->
+	<context:property-placeholder ignore-unresolvable="true"/>
 <bean id="mailSender" 
 	class="org.springframework.mail.javamail.JavaMailSenderImpl">
 	<property name="host" value="smtp.gmail.com" />
 	<property name="port" value="465" />	
-	<property name="username" value="shynhyn319@gmail.com" />
-	<property name="password" value="Huy234147" />
+	<property name="username" value="${MAIL_USERNAME:}" />
+	<property name="password" value="${MAIL_PASSWORD:}" />
  	<property name="defaultEncoding" value="UTF-8"/> 
 	<property name="javaMailProperties">
 	   <props>
